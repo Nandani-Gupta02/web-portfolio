@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ece8e1;
+  --ink: #221f1b;
+  --muted: #6b645b;
+    --accent: #e5484d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+    --color-accent: var(--accent);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+} 
+
+.char {
+  display: inline-block;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.char.on {
+  color: var(--accent);
+  transform: translateY(-0.03em) skewX(-8deg);
+}
+
+/* ---- readable small text ---- */
+.text-\[9px\]  { font-size: 13px !important; line-height: 1.4 !important; }
+.text-\[10px\] { font-size: 14px !important; line-height: 1.4 !important; }
+.text-\[11px\] { font-size: 14px !important; line-height: 1.4 !important; }
+.text-xs       { font-size: 15px !important; line-height: 1.4 !important; }
+
+@media (min-width: 640px) {
+  .sm\:text-xs { font-size: 15px !important; line-height: 1.4 !important; }
+}
+
+
+
+/* ---- readable small text (all mono labels) ---- */
+.font-mono,
+[class~="font-mono"] {
+  font-size: 20px !important;
+  line-height: 1.45 !important;
+}
